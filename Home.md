@@ -1,1 +1,14 @@
-Welcome to the frontend-data wiki!
+Welcome to the Frontend Data wiki!
+
+## Topics
+
+- [📰 Debrief](https://github.com/Vuurvos1/functional-programming/wiki/Debrief)
+- [📉 Vizualizing survey data](https://github.com/Vuurvos1/functional-programming/wiki/Datasets)
+- [⚒ Functional programming](https://github.com/Vuurvos1/functional-programming/wiki/FunctionalProgramming)
+
+- [🖍 Data transformation](https://github.com/Vuurvos1/functional-programming/wiki/DataTransformation)
+- [📊 D3.js vizualizing](https://github.com/Vuurvos1/functional-programming/wiki/D3Vizualizing)
+
+## Logbook
+
+- [📔 Logbook](https://github.com/Vuurvos1/functional-programming/wiki/Logbook)
