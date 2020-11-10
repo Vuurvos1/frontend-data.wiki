@@ -1,14 +1,14 @@
 # Visualizing using d3.js
 
-D3.js or D3 (short for Data-Driven Documents) is a JavaScript library for producing dynamic and interactive data vizualizations. D3 helps you to vizualize your data using SVG's HTML and CSS.
+D3.js or D3 (short for Data-Driven Documents) is a JavaScript library for producing dynamic and interactive data visualizations. D3 helps you to visualize your data using SVG's HTML and CSS.
 
 ## D3 update loop
 
-When creating a new data vizualization we want to create and bind data to our document and display them on screen.
+When creating a new data visualization, we want to create and bind data to our document and display them on screen.
 
-Lets say we want to create a circle for each datapoint in our dataset.
+Let's say we want to create a circle for each data point in our dataset.
 
-first we select all existing circles in the svg that will be our data vizualiztion, this can be done using the `sellectAll()` operator.
+First, we select all existing circles in the SVG that will be our data visualization. This can be done using the `sellectAll()` operator.
 
 ```js
 const svg = select('#container').append('svg');
@@ -24,9 +24,9 @@ const data = [2, 8, 7, 1];
 svg.data(data).enter().append('circle');
 ```
 
-The data method binds the data from the data variable to elements, Each element in the data array gets bound to a new DOM element.
+The data method binds the data from the data variable to elements. Each element in the data array gets bound to a new DOM element.
 
-The data method procuces three virtual selections:
+The data method produces three virtual selections:
 
 - update - existing of elements that have had their data updated
 - enter - placeholders for any new elements
@@ -38,7 +38,7 @@ The data method procuces three virtual selections:
 svg.selectAll('circle').data(data).enter().append('circle');
 ```
 
-This code will create a cirlce inside the svg for each item in the given dataset
+This code will create a circle inside the SVG for each item in the given dataset
 
 ### .exit
 
@@ -48,15 +48,15 @@ const svg = select('#container').append('svg');
 svg.append('g').selectAll('circle').data(data).exit();
 ```
 
-The Exit selection is the selection of existing DOM elements in the current selection for which no new data element was found.
+The Exit selection is the selection of existing DOM elements in the current selection for which no new data element where found.
 
 So if there were five DOM elements in the selection and we only provided 4 data points, the exit selection would contain the fifth DOM element.
 
-`.exit()` is often followed by `.remove()` since we want to get rid of the elements that have no data, the remove operator deltetes these elements from the DOM.
+`.exit()` is often followed by `.remove()` since we want to get rid of the elements that have no data, the remove operator deletes these elements from the DOM.
 
 ## .attr
 
-using `.attr` you can add atributes to the elements you are adding to your vizualization.
+Using `.attr` you can add attributes to the elements you are adding to your visualization.
 
 ```js
 svg
@@ -79,7 +79,7 @@ svg
   .attr('r', (d) => radiusScale(radiusValue(d)));
 ```
 
-with attr you can detirmine where to place elements and what size they should be, is this code example each circle will get a class named `garageCirle`, gets positioned using _cx_ and _cy_ based on location data from the _points_ dataset and last an `r` this is the radius of the circle and is based on the garage capasity, a variable in the dataset.
+With attr you can determine where to place elements, how big they should be and how to style them. In this code example, each circle will get a class named `garageCirle`, gets positioned using _cx_ and _cy_ based on location data from the _points_ dataset and last an `r` this is the radius of the circle and is based on the garage capacity, a variable in the dataset.
 
 With `.attr('class', 'className')` I add classes to the element and style this class using CSS. You could also style the elements inline using `.style('fill', 'hotpink')`
 
