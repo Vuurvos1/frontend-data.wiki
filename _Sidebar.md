@@ -3,10 +3,16 @@
 ### Topics
 
 - [📰 Debrief](https://github.com/Vuurvos1/frontend-data/wiki/Debrief)
-- [📉 Vizualizing survey data](https://github.com/Vuurvos1/frontend-data/wiki/Datasets)
+
+#### Functional Programming
 
 - [🧱 Functional patterns](https://github.com/Vuurvos1/frontend-data/wiki/FunctionalPatterns)
 - [🖍 Data transformation](https://github.com/Vuurvos1/frontend-data/wiki/DataTransformation)
+- [📉 Vizualizing survey data](https://github.com/Vuurvos1/frontend-data/wiki/SurveyData)
+
+#### Frontend Data
+
+- [🟠 SVG](https://github.com/Vuurvos1/frontend-data/wiki/SVG)
 - [📊 D3.js vizualizing](https://github.com/Vuurvos1/frontend-data/wiki/D3Vizualizing)
 
 ### Logbook
