@@ -13,7 +13,7 @@ You will be working with several datasets to do preliminary research/exploration
 ## Debrief
 
 The
-We will be working with open datasets from [RDV](https://opendata.rdw.nl/), these datasets contain information about car parking and which vehicles park where inside the Netherlands.
+We will be working with open datasets from [RDW](https://opendata.rdw.nl/), these datasets contain information about car parking and which vehicles park where inside the Netherlands.
 
 The main goal is to find interesting relations between the given datasets, filter the data needed for these relations and tell an interesting story. This later will be visualized using the [D3](https://d3js.org/) javascript library.
 

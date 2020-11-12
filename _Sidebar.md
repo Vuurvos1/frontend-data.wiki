@@ -6,7 +6,7 @@
 
 #### Functional Programming
 
-- [🧱 Functional patterns](https://github.com/Vuurvos1/frontend-data/wiki/FunctionalPatterns)
+- [⚒ Functional programming](https://github.com/Vuurvos1/frontend-data/wiki/FunctionalProgramming)
 - [🖍 Data transformation](https://github.com/Vuurvos1/frontend-data/wiki/DataTransformation)
 - [📉 Vizualizing survey data](https://github.com/Vuurvos1/frontend-data/wiki/SurveyData)
 

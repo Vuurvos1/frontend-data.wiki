@@ -83,4 +83,90 @@ With attr you can determine where to place elements, how big they should be and 
 
 With `.attr('class', 'className')` I add classes to the element and style this class using CSS. You could also style the elements inline using `.style('fill', 'hotpink')`
 
-## maps
+## The update loop in my visualization
+
+First I initialize a barchart in the document
+
+```js
+// initialize barchart
+const barMargin = {
+  left: 200,
+  right: 20,
+  top: 20,
+  bottom: 40,
+};
+
+const barSvg = chartSetup('#bar svg', barMargin);
+
+// setup barchart scales
+const xScale = scaleLinear().range([0, barSvg.w]);
+
+const yScale = scaleBand().range([0, barSvg.h]).padding(0.1);
+
+const g = barSvg
+  .append('g')
+  .attr('transform', `translate(${barMargin.left}, ${barMargin.top})`);
+
+// setup axises
+const barY = g.append('g').call(axisLeft(yScale));
+const barX = g
+  .append('g')
+  .call(axisBottom(xScale))
+  .attr('transform', `translate(0, ${barSvg.h})`);
+```
+
+After initializing the bar chart I can run the `drawBarChart(data)` function with the new data I want to plot in the graph
+
+```js
+  /**
+ * Update an existing barchart with new data
+ * @param {object} data - object array containg data from the hexagon
+ */
+  function drawBarChart(data) {
+    // setup axis values
+    const xValue = (d) => {
+      return Number(d.capacity);
+    };
+
+    const yValue = (d) => {
+      return d.areadesc;
+    };
+
+    const xScale = scaleLinear()
+        .domain([0, max(data, xValue)])
+        .range([0, barSvg.w]);
+
+    const yScale = scaleBand()
+        .domain(data.map(yValue))
+        .range([0, barSvg.h])
+        .padding(.1);
+
+    // draw the axis
+    barY.call(axisLeft(yScale));
+    barX.call(axisBottom(xScale));
+
+    const u = g.selectAll('rect').data(data);
+
+    u
+        .enter()
+        .append('rect') // Add a new rect for each new elements
+        .merge(u) // get the already existing elements as well
+        .transition() // and apply changes to all of the
+        .attr('y', (d) => {
+          return yScale(yValue(d));
+        } )
+        .attr('width', (d) => {
+          return xScale(xValue(d));
+        })
+        .attr('height', yScale.bandwidth());
+
+    u.exit().remove();
+  }
+}
+```
+
+First I set up the new scales so they can represent the new data.
+
+Now to update the bar chart I use enter and append to create new elements if needed. I use merge to select already existing `rect` elements which I can update
+
+After all, elements are created I use `exit().remove()` to delete any `rect` elements that I do not need.
